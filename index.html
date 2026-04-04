@@ -8,186 +8,180 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:#000;
+    font-family:'Share Tech Mono',monospace;
+    color:#ddd;
+    transition:opacity .8s ease;
 }
 
-body {
-    height: 100vh;
-    overflow: hidden;
-    background: #000;
-    font-family: 'Share Tech Mono', monospace;
-    color: #ddd;
-    transition: opacity 0.8s ease;
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(255,0,0,.02);
+    animation:flicker .15s infinite;
+    pointer-events:none;
 }
 
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: rgba(255,0,0,0.02);
-    animation: flicker 0.15s infinite;
-    pointer-events: none;
+@keyframes flicker{
+    0%,100%{opacity:.2}
+    50%{opacity:.05}
 }
 
-@keyframes flicker {
-    0%, 100% { opacity: 0.2; }
-    50% { opacity: 0.05; }
+/* LOADING */
+.loading-screen{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    color:#ff2a2a;
 }
 
-.loading-screen {
-    position: fixed;
-    inset: 0;
-    background: #000;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    color: #ff2a2a;
+.loader-ring{
+    width:70px;
+    height:70px;
+    border:3px solid transparent;
+    border-top:3px solid #ff2a2a;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin-bottom:20px;
 }
 
-.loader-ring {
-    width: 70px;
-    height: 70px;
-    border: 3px solid transparent;
-    border-top: 3px solid #ff2a2a;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin-bottom: 20px;
+@keyframes spin{
+    to{transform:rotate(360deg)}
 }
 
-@keyframes spin {
-    to { transform: rotate(360deg); }
+/* BACKGROUND */
+.bg{
+    position:absolute;
+    inset:0;
+    background:url('https://image2url.com/r2/default/images/1775026445393-f425e67f-61b4-46c9-a7fe-91c8686ec58b.png') center/cover no-repeat;
+    filter:blur(18px) brightness(.25);
+    transform:scale(1.2);
 }
 
-.bg {
-    position: absolute;
-    inset: 0;
-    background: url('https://image2url.com/r2/default/images/1775026445393-f425e67f-61b4-46c9-a7fe-91c8686ec58b.png') center/cover no-repeat;
-    filter: blur(18px) brightness(0.25);
-    transform: scale(1.2);
+.overlay{
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle,rgba(80,0,0,.3),rgba(0,0,0,.97));
 }
 
-.overlay {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle, rgba(80,0,0,0.3), rgba(0,0,0,0.97));
-}
-
-.scan {
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
+.scan{
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(
         to bottom,
-        rgba(255,0,0,0.03) 0px,
-        rgba(255,0,0,0.03) 1px,
+        rgba(255,0,0,.03) 0px,
+        rgba(255,0,0,.03) 1px,
         transparent 2px,
         transparent 4px
     );
-    animation: scan 8s linear infinite;
+    animation:scan 8s linear infinite;
 }
 
-@keyframes scan {
-    from { background-position: 0 0; }
-    to { background-position: 0 100px; }
+@keyframes scan{
+    from{background-position:0 0}
+    to{background-position:0 100px}
 }
 
-.glitch-screen {
-    animation: glitchScreen 0.2s infinite;
+/* GLITCH */
+.glitch-screen{
+    animation:glitchScreen .2s infinite;
 }
 
-@keyframes glitchScreen {
-    0% { transform: translate(2px, -2px); }
-    50% { transform: translate(-2px, 2px); }
-    100% { transform: translate(1px, -1px); }
+@keyframes glitchScreen{
+    0%{transform:translate(2px,-2px)}
+    50%{transform:translate(-2px,2px)}
+    100%{transform:translate(1px,-1px)}
 }
 
-.container {
-    position: relative;
-    z-index: 2;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-
-    opacity: 0;
-    transform: scale(0.95);
-    transition: all 1.2s ease;
+/* CONTENT */
+.container{
+    position:relative;
+    z-index:2;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    opacity:0;
+    transform:scale(.95);
+    transition:all 1.2s ease;
 }
 
-.container.show {
-    opacity: 1;
-    transform: scale(1);
+.container.show{
+    opacity:1;
+    transform:scale(1);
 }
 
-.title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 80px;
-    letter-spacing: 12px;
-    color: #ff2a2a;
-    text-shadow: 0 0 25px rgba(255,0,0,0.8), 0 0 5px black;
+.title{
+    font-family:'Orbitron',sans-serif;
+    font-size:80px;
+    letter-spacing:12px;
+    color:#ff2a2a;
+    text-shadow:0 0 25px rgba(255,0,0,.8),0 0 5px black;
 }
 
-.subtitle {
-    margin-top: 20px;
-    font-size: 18px;
-    letter-spacing: 6px;
-    color: #fff;
+.subtitle{
+    margin-top:20px;
+    font-size:18px;
+    letter-spacing:6px;
 }
 
-.classified {
-    margin-top: 12px;
-    font-size: 13px;
-    color: #ff4d4d;
-    letter-spacing: 3px;
+.classified{
+    margin-top:12px;
+    font-size:13px;
+    color:#ff4d4d;
+    letter-spacing:3px;
 }
 
-.enter-btn {
-    margin-top: 50px;
-    padding: 14px 55px;
-    border: 1px solid rgba(255,0,0,0.6);
-    color: #ff2a2a;
-    cursor: pointer;
-    letter-spacing: 3px;
-    background: rgba(0,0,0,0.4);
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s ease;
-    animation: pulseBtn 2s infinite;
+/* BUTTON */
+.enter-btn{
+    margin-top:50px;
+    padding:14px 55px;
+    border:1px solid rgba(255,0,0,.6);
+    color:#ff2a2a;
+    cursor:pointer;
+    letter-spacing:3px;
+    background:rgba(0,0,0,.4);
+    transition:.3s;
+    animation:pulseBtn 2s infinite;
 }
 
-.enter-btn:hover {
-    background: rgba(255,0,0,0.15);
-    transform: scale(1.08);
-    letter-spacing: 5px;
-    box-shadow: 0 0 25px rgba(255,0,0,0.7);
+.enter-btn:hover{
+    background:rgba(255,0,0,.15);
+    transform:scale(1.08);
+    letter-spacing:5px;
+    box-shadow:0 0 25px rgba(255,0,0,.7);
 }
 
-.enter-btn:active {
-    transform: scale(0.9);
+@keyframes pulseBtn{
+    from{box-shadow:0 0 10px rgba(255,0,0,.3)}
+    to{box-shadow:0 0 25px rgba(255,0,0,.8)}
 }
 
-@keyframes pulseBtn {
-    from { box-shadow: 0 0 10px rgba(255,0,0,0.3); }
-    to { box-shadow: 0 0 25px rgba(255,0,0,0.8); }
+/* CORNER */
+.corner{
+    position:absolute;
+    width:40px;
+    height:40px;
+    border:2px solid rgba(255,0,0,.7);
 }
 
-.corner {
-    position: absolute;
-    width: 40px;
-    height: 40px;
-    border: 2px solid rgba(255,0,0,0.7);
-}
-
-.tl { top: 15px; left: 15px; border-right: none; border-bottom: none; }
-.tr { top: 15px; right: 15px; border-left: none; border-bottom: none; }
-.bl { bottom: 15px; left: 15px; border-right: none; border-top: none; }
-.br { bottom: 15px; right: 15px; border-left: none; border-top: none; }
+.tl{top:15px;left:15px;border-right:none;border-bottom:none}
+.tr{top:15px;right:15px;border-left:none;border-bottom:none}
+.bl{bottom:15px;left:15px;border-right:none;border-top:none}
+.br{bottom:15px;right:15px;border-left:none;border-top:none}
 
 </style>
 </head>
@@ -214,7 +208,9 @@ body::after {
     <div class="title">UMBRELLA</div>
     <div class="subtitle">BIO ORGANIC WEAPONS DIVISION</div>
     <div class="classified">CLASSIFIED • LEVEL 5 CLEARANCE REQUIRED</div>
-    <div class="enter-btn">ENTER SYSTEM</div>
+
+    <!-- 🔥 pakai button biar support keyboard -->
+    <button class="enter-btn">ENTER SYSTEM</button>
 </div>
 
 <script>
@@ -229,48 +225,57 @@ document.addEventListener("DOMContentLoaded", () => {
     const text = "ACCESSING UMBRELLA MAINFRAME...";
     let i = 0;
 
-    function typeEffect() {
-        if (i < text.length) {
-            loadingText.textContent += text.charAt(i);
-            i++;
-            setTimeout(typeEffect, 40);
+    function typeEffect(){
+        if(i < text.length){
+            loadingText.textContent += text[i++];
+            setTimeout(typeEffect,40);
         }
     }
 
     typeEffect();
 
-    setTimeout(() => {
-        loadingScreen.style.display = "none";
+    setTimeout(()=>{
+        loadingScreen.style.display="none";
         container.classList.add("show");
-    }, 2500);
+    },2500);
 
-    btn.addEventListener("click", () => {
-        sound.play().catch(() => {});
+    // 🔥 fungsi utama
+    function enterSystem(){
+        sound.play().catch(()=>{});
 
         document.body.classList.add("glitch-screen");
-        btn.textContent = "VERIFYING...";
+        btn.textContent="VERIFYING...";
 
-        setTimeout(() => btn.textContent = "ACCESSING...", 600);
+        setTimeout(()=>btn.textContent="ACCESSING...",600);
 
-        setTimeout(() => {
-            btn.textContent = "ACCESS GRANTED";
-            btn.style.background = "rgba(255,0,0,0.2)";
+        setTimeout(()=>{
+            btn.textContent="ACCESS GRANTED";
+            btn.style.background="rgba(255,0,0,0.2)";
 
-            // 🔥 Fade out + redirect
-            setTimeout(() => {
-                document.body.style.opacity = "0";
+            setTimeout(()=>{
+                document.body.style.opacity="0";
 
-                setTimeout(() => {
-                    window.location.href = "https://login-to-umbrella.pages.dev/"; // GANTI LINK DI SINI
-                }, 800);
+                setTimeout(()=>{
+                    window.location.href="https://login-to-umbrella.pages.dev/";
+                },800);
 
-            }, 800);
+            },800);
 
-        }, 1500);
+        },1500);
 
-        setTimeout(() => {
+        setTimeout(()=>{
             document.body.classList.remove("glitch-screen");
-        }, 500);
+        },500);
+    }
+
+    // klik
+    btn.addEventListener("click", enterSystem);
+
+    // 🎯 ENTER keyboard
+    document.addEventListener("keydown",(e)=>{
+        if(e.key==="Enter"){
+            enterSystem();
+        }
     });
 
 });
